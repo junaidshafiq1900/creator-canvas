@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { saveSupabaseConfig, getSupabaseConfig, clearSupabaseConfig } from '@/lib/supabase';
 import { supabase } from '@/integrations/supabase/client';
-import { CheckCircle, Database, HardDrive, User, PanelsTopLeft, Clapperboard } from 'lucide-react';
+import { CheckCircle, Database, HardDrive, User, PanelsTopLeft, Clapperboard, Sparkles } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from '@/hooks/use-toast';
 import { useSiteSkin } from '@/contexts/SiteSkinContext';
@@ -114,7 +114,7 @@ const AdminSettings = () => {
         <TabsContent value="appearance" className="space-y-4">
           <div className="bg-card rounded-lg border border-border p-6">
             <h2 className="font-semibold text-foreground mb-1">Site appearance</h2>
-            <p className="text-sm text-muted-foreground mb-6">Choose the layout visitors will see. Both options keep Joulecorp’s colors.</p>
+            <p className="text-sm text-muted-foreground mb-6">Choose the look visitors will see across the site.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-3 rounded-md border border-border p-4">
                 <div className="flex items-center gap-2 font-medium text-foreground"><PanelsTopLeft className="h-4 w-4 text-primary" /> Joulecorp</div>
@@ -128,6 +128,24 @@ const AdminSettings = () => {
                 <p className="min-h-10 text-sm text-muted-foreground">A compact video feed, category row, and collapsible navigation rail, using Joulecorp’s colors.</p>
                 <Button variant={skin === 'youtube' ? 'default' : 'outline'} className="w-full" disabled={skinSaving} onClick={() => handleSkinChange('youtube')}>
                   {skin === 'youtube' ? 'Currently active' : 'Use YouTube-inspired layout'}
+                </Button>
+              </div>
+              <div className="space-y-3 rounded-md border border-border p-4">
+                <div className="flex items-center gap-2 font-medium text-foreground"><Sparkles className="h-4 w-4 text-primary" /> Cyberpunk Neon</div>
+                <div className="cyberpunk-preview flex aspect-[16/7] items-center gap-2 rounded-md border p-3" aria-label="Neon green and magenta theme preview">
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="cyberpunk-preview-screen aspect-video rounded-sm border" />
+                    <div className="cyberpunk-preview-meter h-1 rounded-full" />
+                  </div>
+                  <div className="w-1/3 space-y-1.5">
+                    <div className="cyberpunk-preview-pill h-3 rounded-full border" />
+                    <div className="cyberpunk-preview-pill cyberpunk-preview-pill-pink h-3 rounded-full border" />
+                    <div className="cyberpunk-preview-pill h-3 rounded-full border" />
+                  </div>
+                </div>
+                <p className="min-h-10 text-sm text-muted-foreground">A deep-dark interface with electric green highlights, magenta details, and subtle neon glow throughout.</p>
+                <Button variant={skin === 'cyberpunk' ? 'default' : 'outline'} className="w-full" disabled={skinSaving} onClick={() => handleSkinChange('cyberpunk')}>
+                  {skin === 'cyberpunk' ? 'Currently active' : 'Use Cyberpunk Neon'}
                 </Button>
               </div>
             </div>

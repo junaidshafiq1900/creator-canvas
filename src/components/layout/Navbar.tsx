@@ -16,6 +16,7 @@ const Navbar = () => {
   const { theme, setTheme } = useTheme();
   const { skin, toggleSidebar } = useSiteSkin();
   const isYouTubeSkin = skin === 'youtube';
+  const isCyberpunkSkin = skin === 'cyberpunk';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -46,8 +47,8 @@ const Navbar = () => {
           </Button>
         )}
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-slate-300 to-slate-500 flex items-center justify-center shadow-lg">
-            <span className="text-slate-900 font-black text-base">J</span>
+          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shadow-lg ${isCyberpunkSkin ? 'bg-gradient-to-br from-accent to-primary glow-primary' : 'bg-gradient-to-br from-slate-300 to-slate-500'}`}>
+            <span className={`${isCyberpunkSkin ? 'text-primary-foreground' : 'text-slate-900'} font-black text-base`}>J</span>
           </div>
           <span className="text-xl font-bold text-foreground tracking-tight">Joulecorp</span>
         </Link>
@@ -70,15 +71,18 @@ const Navbar = () => {
         </form>
 
         <div className="hidden md:flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            <Sun className="w-5 h-5 hidden dark:block" />
-            <Moon className="w-5 h-5 block dark:hidden" />
-          </Button>
+          {!isCyberpunkSkin && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="text-muted-foreground hover:text-foreground"
+              aria-label="Toggle color mode"
+            >
+              <Sun className="w-5 h-5 hidden dark:block" />
+              <Moon className="w-5 h-5 block dark:hidden" />
+            </Button>
+          )}
           {user ? (
             <>
               {!isYouTubeSkin && (

@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --neon-green: 150 100% 51%;
+    --neon-pink: 322 100% 65%;
+    --neon-background: 225 28% 4%;
     --background: 0 0% 98%;
     --foreground: 225 20% 12%;
 
@@ -94,6 +97,48 @@
     --shadow-glow: 0 0 30px hsl(187 85% 53% / 0.15);
     --shadow-card: 0 4px 24px hsl(225 25% 3% / 0.5);
   }
+
+  html[data-site-skin="cyberpunk"] {
+    color-scheme: dark;
+    --background: var(--neon-background);
+    --foreground: 210 18% 94%;
+
+    --card: 225 22% 7%;
+    --card-foreground: 210 18% 94%;
+    --popover: 225 24% 8%;
+    --popover-foreground: 210 18% 94%;
+
+    --primary: var(--neon-green);
+    --primary-foreground: 225 28% 4%;
+    --secondary: 225 18% 11%;
+    --secondary-foreground: 210 16% 91%;
+    --muted: 225 17% 12%;
+    --muted-foreground: 215 12% 66%;
+    --accent: var(--neon-pink);
+    --accent-foreground: 225 28% 4%;
+    --destructive: 0 74% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 35% 18%;
+    --input: 225 18% 11%;
+    --ring: var(--neon-green);
+    --radius: 0.625rem;
+
+    --sidebar-background: 225 26% 5%;
+    --sidebar-foreground: 210 16% 91%;
+    --sidebar-primary: var(--neon-green);
+    --sidebar-primary-foreground: 225 28% 4%;
+    --sidebar-accent: 225 18% 11%;
+    --sidebar-accent-foreground: 210 16% 91%;
+    --sidebar-border: 150 35% 18%;
+    --sidebar-ring: var(--neon-green);
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--neon-pink)), hsl(var(--neon-green)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--neon-green)), hsl(var(--neon-pink)));
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(var(--neon-background) / 0.72) 58%, hsl(var(--neon-background)) 100%);
+    --shadow-glow: 0 0 18px hsl(var(--neon-green) / 0.18), 0 0 44px hsl(var(--neon-green) / 0.08);
+    --shadow-card: 0 8px 26px hsl(0 0% 0% / 0.35), 0 0 0 1px hsl(var(--neon-green) / 0.08);
+  }
 }
 
 @layer base {
@@ -130,22 +175,22 @@
   }
 
   .glow-primary {
-    box-shadow: 0 0 20px hsl(187 85% 53% / 0.2), 0 0 60px hsl(187 85% 53% / 0.1);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2), 0 0 60px hsl(var(--primary) / 0.1);
   }
 
   .glow-accent {
-    box-shadow: 0 0 20px hsl(38 92% 55% / 0.2), 0 0 60px hsl(38 92% 55% / 0.1);
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.2), 0 0 60px hsl(var(--accent) / 0.1);
   }
 
   .text-gradient-primary {
-    background: linear-gradient(135deg, hsl(187 85% 53%), hsl(220 80% 65%));
+    background: var(--gradient-primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .text-gradient-accent {
-    background: linear-gradient(135deg, hsl(38 92% 55%), hsl(25 90% 60%));
+    background: var(--gradient-accent);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -161,6 +206,51 @@
 
   .animate-scale-in {
     animation: scaleIn 0.3s ease-out forwards;
+  }
+}
+
+@layer components {
+  html[data-site-skin="cyberpunk"] .bg-card.border {
+    box-shadow: var(--shadow-card);
+  }
+
+  html[data-site-skin="cyberpunk"] .glass {
+    border-color: hsl(var(--neon-green) / 0.3);
+    box-shadow: 0 1px 0 hsl(var(--neon-pink) / 0.28), 0 0 26px hsl(var(--neon-green) / 0.08);
+  }
+
+  .cyberpunk-preview {
+    background: hsl(var(--neon-background));
+    border-color: hsl(var(--neon-green) / 0.45);
+    box-shadow: inset 0 0 24px hsl(var(--neon-green) / 0.08);
+  }
+
+  .cyberpunk-preview-screen {
+    background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--neon-pink) / 0.16));
+    border-color: hsl(var(--neon-pink) / 0.55);
+  }
+
+  .cyberpunk-preview-meter {
+    background: linear-gradient(90deg, hsl(var(--neon-pink)), hsl(var(--neon-green)));
+  }
+
+  .cyberpunk-preview-pill {
+    border-color: hsl(var(--neon-green) / 0.65);
+    box-shadow: 0 0 8px hsl(var(--neon-green) / 0.12);
+  }
+
+  .cyberpunk-preview-pill-pink {
+    border-color: hsl(var(--neon-pink) / 0.7);
+    box-shadow: 0 0 8px hsl(var(--neon-pink) / 0.12);
+  }
+
+  html[data-site-skin="cyberpunk"] .cyberpunk-hero-image {
+    filter: hue-rotate(285deg) saturate(1.25);
+  }
+
+  html[data-site-skin="cyberpunk"] ::selection {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
   }
 }
 

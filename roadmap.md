@@ -48,3 +48,8 @@
 - [ ] Add desktop left navigation, a mobile drawer, and sticky bottom navigation
 - [ ] Keep the existing footer and expand its inner content to the available page width
 - [ ] Verify desktop and mobile navigation behavior
+
+## Phase 9 — Cyberpunk Neon theme (done)
+- [x] Add the site-wide neon green and magenta theme tokens
+- [x] Add Cyberpunk Neon as an Admin → Settings → Appearance option
+- [x] Verify saved-skin parsing, preview rendering, and responsive presentation

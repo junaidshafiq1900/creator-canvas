@@ -3,13 +3,15 @@ import { Button } from '@/components/ui/button';
 import { Play, Sparkles } from 'lucide-react';
 import heroBg from '@/assets/hero-bg.jpg';
 import { motion } from 'framer-motion';
+import { useSiteSkin } from '@/contexts/SiteSkinContext';
 
 const HeroSection = () => {
   const navigate = useNavigate();
+  const { skin } = useSiteSkin();
 
   return (
     <section className="relative h-[85vh] min-h-[500px] flex items-center overflow-hidden">
-      <img src={heroBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <img src={heroBg} alt="" className={`absolute inset-0 w-full h-full object-cover ${skin === 'cyberpunk' ? 'cyberpunk-hero-image' : ''}`} />
       <div className="absolute inset-0 bg-black/60" />
       <div className="absolute inset-0" style={{ background: 'var(--gradient-hero)' }} />
 

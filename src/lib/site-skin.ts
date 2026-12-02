@@ -1,4 +1,4 @@
-export type SiteSkin = 'joulecorp' | 'youtube';
+export type SiteSkin = 'joulecorp' | 'youtube' | 'cyberpunk';
 
 export const DEFAULT_SITE_SKIN: SiteSkin = 'joulecorp';
 
@@ -8,5 +8,5 @@ export function parseSiteSkin(value: unknown): SiteSkin {
   }
 
   const skin = (value as { skin?: unknown }).skin;
-  return skin === 'youtube' || skin === 'joulecorp' ? skin : DEFAULT_SITE_SKIN;
+  return skin === 'youtube' || skin === 'joulecorp' || skin === 'cyberpunk' ? skin : DEFAULT_SITE_SKIN;
 }
