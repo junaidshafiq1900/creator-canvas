@@ -248,6 +248,51 @@
     filter: hue-rotate(285deg) saturate(1.25);
   }
 
+  .cyberpunk-home .neon-hero-grid {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.07) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+
+  .cyberpunk-home .neon-section-rule {
+    background: linear-gradient(90deg, hsl(var(--primary) / 0.7), hsl(var(--accent) / 0.48), transparent 82%);
+  }
+
+  .cyberpunk-home .neon-signal-dot {
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.65);
+  }
+
+  .cyberpunk-home .neon-primary-cta {
+    box-shadow: 0 0 22px hsl(var(--primary) / 0.22), inset 0 0 0 1px hsl(var(--primary) / 0.3);
+    transition: box-shadow 220ms ease;
+  }
+
+  .cyberpunk-home .neon-primary-cta:hover {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.38), inset 0 0 0 1px hsl(var(--primary) / 0.45);
+  }
+
+  .cyberpunk-home .cyberpunk-video-grid .group > div:first-child {
+    border: 1px solid hsl(var(--primary) / 0.16);
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .cyberpunk-home .cyberpunk-video-grid .group:hover > div:first-child {
+    border-color: hsl(var(--primary) / 0.62);
+    box-shadow: 0 0 24px hsl(var(--primary) / 0.16);
+  }
+
+  .cyberpunk-home .neon-creator-card {
+    transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+  }
+
+  .cyberpunk-home .neon-creator-card:hover {
+    border-color: hsl(var(--accent) / 0.52);
+    background-color: hsl(var(--card) / 0.88);
+    transform: translateY(-3px);
+  }
+
   html[data-site-skin="cyberpunk"] ::selection {
     color: hsl(var(--primary-foreground));
     background: hsl(var(--primary));
@@ -267,4 +312,12 @@
 @keyframes scaleIn {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyberpunk-home .cyberpunk-video-grid .group > div:first-child,
+  .cyberpunk-home .neon-creator-card,
+  .cyberpunk-home .neon-primary-cta {
+    transition-duration: 0.01ms;
+  }
 }

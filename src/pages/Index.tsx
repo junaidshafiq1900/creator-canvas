@@ -10,6 +10,7 @@ import { Flame, TrendingUp, Users, Layers, Star, Clock } from 'lucide-react';
 import { VIDEO_CATEGORIES } from '@/types/database';
 import { motion } from 'framer-motion';
 import { useSiteSkin } from '@/contexts/SiteSkinContext';
+import CyberpunkHome from '@/components/home/CyberpunkHome';
 
 const formatCount = (n: number) => {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
@@ -84,6 +85,10 @@ const Index = () => {
   };
 
   const COLORS = ['hsl(200 80% 50%)', 'hsl(160 70% 45%)', 'hsl(320 70% 50%)', 'hsl(280 60% 50%)', 'hsl(38 92% 55%)', 'hsl(225 50% 55%)', 'hsl(120 50% 45%)'];
+
+  if (skin === 'cyberpunk') {
+    return <CyberpunkHome trending={trending} featured={featured} latest={latest} creators={creators} loading={loading} />;
+  }
 
   return (
     <div className="min-h-screen">
