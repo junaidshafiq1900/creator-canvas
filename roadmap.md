@@ -43,18 +43,18 @@
 - [x] Bind thumbnail upload, replacement, and removal to the signed-in owner
 - [ ] Resolve six public profile, comment, like, and follow read policies after visibility choice
 
-## Phase 8 — YouTube-style responsive navigation (in progress)
-- [ ] Make the YouTube-skin header edge-to-edge and mobile-friendly
-- [ ] Add desktop left navigation, a mobile drawer, and sticky bottom navigation
-- [ ] Keep the existing footer and expand its inner content to the available page width
-- [ ] Verify desktop and mobile navigation behavior
+## Phase 8 — YouTube-style responsive navigation (done)
+- [x] Make the YouTube-skin header edge-to-edge and mobile-friendly
+- [x] Add desktop left navigation, a mobile drawer, and sticky bottom navigation
+- [x] Keep the existing footer and expand its inner content to the available page width
+- [x] Verify desktop and mobile navigation behavior
 
 ## Phase 9 — Cyberpunk Neon theme (done)
 - [x] Add the site-wide neon green and magenta theme tokens
 - [x] Add Cyberpunk Neon as an Admin → Settings → Appearance option
 - [x] Verify saved-skin parsing, preview rendering, and responsive presentation
 
-## Phase 10 — Dedicated Cyberpunk Neon homepage (in progress)
+## Phase 10 — Dedicated Cyberpunk Neon homepage (done)
 - [x] Build a distinct neon homepage with a live-video spotlight and interactive category filters
 - [x] Add trending, featured, fresh-upload, creator, and discovery sections using Supabase data
 - [x] Verify desktop and mobile rendering and the main video links
