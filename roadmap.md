@@ -55,6 +55,6 @@
 - [x] Verify saved-skin parsing, preview rendering, and responsive presentation
 
 ## Phase 10 — Dedicated Cyberpunk Neon homepage (in progress)
-- [ ] Build a distinct neon homepage with a live-video spotlight and interactive category filters
-- [ ] Add trending, featured, fresh-upload, creator, and discovery sections using Supabase data
-- [ ] Verify desktop and mobile rendering and the main video links
+- [x] Build a distinct neon homepage with a live-video spotlight and interactive category filters
+- [x] Add trending, featured, fresh-upload, creator, and discovery sections using Supabase data
+- [x] Verify desktop and mobile rendering and the main video links
