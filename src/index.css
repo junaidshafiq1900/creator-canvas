@@ -256,6 +256,116 @@
     mask-image: linear-gradient(to bottom, black, transparent 88%);
   }
 
+  .cyberpunk-home::before {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    content: "";
+    inset: 0 0 auto;
+    height: 44rem;
+    mask-image: linear-gradient(to bottom, black, transparent 92%);
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .cyberpunk-home .neon-headline-accent {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 22px hsl(var(--primary) / 0.24);
+  }
+
+  .cyberpunk-home .neon-screen-frame {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.12), 0 18px 56px hsl(0 0% 0% / 0.42), 0 0 48px hsl(var(--primary) / 0.1);
+  }
+
+  .cyberpunk-home .neon-stage-play {
+    box-shadow: 0 0 0 7px hsl(var(--primary) / 0.12), 0 0 36px hsl(var(--primary) / 0.48);
+    transition: box-shadow 220ms ease, transform 220ms ease;
+  }
+
+  .cyberpunk-home .neon-stage:hover .neon-stage-play {
+    box-shadow: 0 0 0 10px hsl(var(--primary) / 0.17), 0 0 48px hsl(var(--primary) / 0.58);
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .cyberpunk-home .neon-stage-meter {
+    background: hsl(var(--muted));
+  }
+
+  .cyberpunk-home .neon-stage-meter span {
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary)));
+    display: block;
+    height: 100%;
+    width: 34%;
+  }
+
+  .cyberpunk-home .neon-queue-item[aria-pressed="true"] {
+    border-color: hsl(var(--primary) / 0.72);
+    box-shadow: 0 0 18px hsl(var(--primary) / 0.16);
+  }
+
+  .cyberpunk-home .neon-frequency-band {
+    background: linear-gradient(90deg, hsl(var(--primary) / 0.035), transparent 40%, hsl(var(--accent) / 0.035));
+  }
+
+  .cyberpunk-home .neon-frequency-tile {
+    background: hsl(var(--card) / 0.52);
+    border-color: hsl(var(--border));
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .cyberpunk-home .neon-frequency-tile:hover,
+  .cyberpunk-home .neon-frequency-tile.is-active {
+    background: hsl(var(--primary) / 0.08);
+    border-color: hsl(var(--primary) / 0.65);
+    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.12), 0 0 20px hsl(var(--primary) / 0.09);
+  }
+
+  .cyberpunk-home .neon-poster__image {
+    border: 1px solid hsl(var(--primary) / 0.2);
+    border-radius: 0.375rem;
+    box-shadow: inset 0 0 0 1px hsl(var(--background) / 0.12);
+  }
+
+  .cyberpunk-home .neon-poster__play {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .cyberpunk-home .neon-poster:hover .neon-poster__play,
+  .cyberpunk-home .neon-poster:focus-visible .neon-poster__play {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cyberpunk-home .neon-poster:focus-visible,
+  .cyberpunk-home .neon-creator-card:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 4px;
+  }
+
+  .cyberpunk-home .neon-editorial-band {
+    background: linear-gradient(90deg, hsl(var(--accent) / 0.045), transparent 55%, hsl(var(--primary) / 0.045));
+  }
+
+  .cyberpunk-home .neon-creator-orbit {
+    box-shadow: 0 0 0 5px hsl(var(--primary) / 0.06), 0 0 20px hsl(var(--primary) / 0.12);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .cyberpunk-home .neon-creator-card:hover .neon-creator-orbit {
+    box-shadow: 0 0 0 7px hsl(var(--accent) / 0.1), 0 0 26px hsl(var(--accent) / 0.22);
+    transform: translateY(-2px);
+  }
+
+  .cyberpunk-home .neon-create-band {
+    background:
+      linear-gradient(105deg, hsl(var(--primary) / 0.11), transparent 52%),
+      hsl(var(--card) / 0.72);
+    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.08), 0 18px 50px hsl(0 0% 0% / 0.24);
+  }
+
   .cyberpunk-home .neon-section-rule {
     background: linear-gradient(90deg, hsl(var(--primary) / 0.7), hsl(var(--accent) / 0.48), transparent 82%);
   }
@@ -317,7 +427,16 @@
 @media (prefers-reduced-motion: reduce) {
   .cyberpunk-home .cyberpunk-video-grid .group > div:first-child,
   .cyberpunk-home .neon-creator-card,
-  .cyberpunk-home .neon-primary-cta {
+  .cyberpunk-home .neon-primary-cta,
+  .cyberpunk-home .neon-stage-play,
+  .cyberpunk-home .neon-frequency-tile,
+  .cyberpunk-home .neon-poster__play,
+  .cyberpunk-home .neon-creator-orbit {
     transition-duration: 0.01ms;
+  }
+
+  .cyberpunk-home .neon-stage:hover .neon-stage-play,
+  .cyberpunk-home .neon-creator-card:hover .neon-creator-orbit {
+    transform: none;
   }
 }
