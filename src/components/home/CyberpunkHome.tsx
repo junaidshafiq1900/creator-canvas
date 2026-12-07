@@ -150,7 +150,7 @@ const CyberpunkHome = ({ trending, featured, latest, creators, loading }: Cyberp
             transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
             className="relative z-10 py-2 lg:py-8"
           >
-            <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase text-accent"><Radio className="h-4 w-4" /> A new signal is live</p>
+            <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase text-accent"><Radio className="h-4 w-4" /> Your next signal is here</p>
             <h1 id="neon-home-title" className="max-w-[13ch] text-5xl font-black leading-[0.98] text-foreground sm:text-7xl xl:text-8xl">
               Watch beyond <span className="neon-headline-accent block">ordinary.</span>
             </h1>
@@ -198,7 +198,7 @@ const CyberpunkHome = ({ trending, featured, latest, creators, loading }: Cyberp
               <div className="neon-stage-meter mt-1.5 h-1" aria-hidden="true"><span /></div>
               <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 font-mono text-[10px] uppercase text-muted-foreground sm:px-3 sm:text-xs">
                 <span>Joulecorp cinema / 01</span>
-                <span className="text-primary">4K experiences, creator stories</span>
+                <span className="text-primary">Community videos / creator stories</span>
               </div>
             </div>
 
@@ -209,7 +209,7 @@ const CyberpunkHome = ({ trending, featured, latest, creators, loading }: Cyberp
                     key={video.id}
                     type="button"
                     variant="ghost"
-                    aria-pressed={selectedVideoId === video.id}
+                    aria-label={`Feature ${video.title}`}
                     onClick={() => setSelectedVideoId(video.id)}
                     className="neon-queue-item group h-auto min-w-0 justify-start overflow-hidden rounded-sm border border-border bg-card/60 p-1.5 text-left hover:bg-card sm:p-2"
                   >
