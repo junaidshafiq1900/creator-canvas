@@ -59,7 +59,7 @@
 - [x] Add trending, featured, fresh-upload, creator, and discovery sections using Supabase data
 - [x] Verify desktop and mobile rendering and the main video links
 
-## Phase 11 — Cyberpunk Neon visual redesign (in progress)
-- [ ] Replace the conventional feed-first homepage with an editorial cinema showcase, selectable spotlight queue, and bold neon section layouts
-- [ ] Preserve real video, creator, category, and upload links and filters
-- [ ] Verify desktop/mobile rendering, filtering, spotlight selection, and console health
+## Phase 11 — Cyberpunk Neon visual redesign (done)
+- [x] Replace the conventional feed-first homepage with an editorial cinema showcase, selectable spotlight queue, and bold neon section layouts
+- [x] Preserve real video, creator, category, and upload links and filters
+- [x] Verify desktop/mobile rendering, filtering, spotlight selection, and console health
